@@ -1,0 +1,53 @@
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(5, 25, 30, 0.95),
+    rgba(2, 10, 12, 0.98)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.ship-container {
+  text-align: center;
+}
+
+.ship {
+  width: 160px;
+  filter: grayscale(1) brightness(0.8);
+  animation:
+    ship-float 2.5s ease-in-out infinite,
+    ship-pulse 1.8s ease-in-out infinite;
+}
+
+/* Movimiento suave */
+@keyframes ship-float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* Oscurece y aclara (carga) */
+@keyframes ship-pulse {
+  0% {
+    filter: grayscale(1) brightness(0.7);
+  }
+  50% {
+    filter: grayscale(0.9) brightness(1);
+  }
+  100% {
+    filter: grayscale(1) brightness(0.7);
+  }
+}
+
+.loading-text {
+  margin-top: 14px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #9fffd8;
+  opacity: 0.8;
+}
